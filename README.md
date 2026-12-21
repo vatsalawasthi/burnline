@@ -3,13 +3,14 @@
 **Burnline** is a free, no-login web app that helps engineering leads and startup founders audit their monthly LLM API spend in under 60 seconds. Paste a plain-English workload description or enter token counts across six providers to get a deterministic savings breakdown (model downgrades, easy-request routing, prompt caching, and batch/off-peak pricing) plus a shareable, privacy-safe report link.
 
 - **Live URL:** https://burnline-rouge.vercel.app/
+- **Example public report:** https://burnline-rouge.vercel.app/r/gsqm8h7z
 - **Demo video:** `[REPLACE_WITH_LOOM_OR_YOUTUBE_LINK]`
 
 ## Screenshots
 
+- ![Dynamic Open Graph share card generated for /r/gsqm8h7z](./docs/screenshots/02-og-share-card.png)
 - ![Already-lean indie app mode (honest <$50/mo audit + price-drop alert)](./docs/screenshots/03-lean-mode.png)
-- `docs/screenshots/01-intake.png` — `[TODO: add screenshot of hero + plain-English intake after connecting LLM key]`
-- `docs/screenshots/02-results.png` — `[TODO: add screenshot of high-savings results + public /r/[slug] share card]`
+- `docs/screenshots/01-intake.png` — `[TODO: add screenshot of hero + extracted inferred badges]`
 
 ## Quick start
 

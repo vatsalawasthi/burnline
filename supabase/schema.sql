@@ -51,3 +51,8 @@ alter table public.reports enable row level security;
 alter table public.leads enable row level security;
 alter table public.daily_llm_usage enable row level security;
 alter table public.rate_limit_events enable row level security;
+
+-- Ensure the server-side service_role key has full access regardless of default project grants.
+grant usage on schema public to service_role;
+grant all on table public.reports, public.leads, public.daily_llm_usage, public.rate_limit_events to service_role;
+grant usage, select on all sequences in schema public to service_role;
