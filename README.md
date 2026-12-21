@@ -7,11 +7,9 @@
 
 ## Screenshots
 
-> Replace these placeholders with real screenshots after deploying (desktop hero + intake, line-by-line results breakdown, public `/r/[slug]` share card).
-
-- `docs/screenshots/01-intake.png` — `[TODO: add screenshot]`
-- `docs/screenshots/02-results.png` — `[TODO: add screenshot]`
-- `docs/screenshots/03-share-card.png` — `[TODO: add screenshot]`
+- ![Already-lean indie app mode (honest <$50/mo audit + price-drop alert)](./docs/screenshots/03-lean-mode.png)
+- `docs/screenshots/01-intake.png` — `[TODO: add screenshot of hero + plain-English intake after connecting LLM key]`
+- `docs/screenshots/02-results.png` — `[TODO: add screenshot of high-savings results + public /r/[slug] share card]`
 
 ## Quick start
 
