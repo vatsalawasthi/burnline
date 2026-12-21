@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Copy, Mail, PhoneCall, Bell } from "lucide-react";
 import { formatUsd } from "@/lib/format";
 import type { AuditResult, LeverToggles, WorkloadLine } from "@/lib/types";
@@ -30,6 +30,12 @@ export function LeadCaptureCard({
   const [role, setRole] = useState("");
   const [monthlySpendBand, setMonthlySpendBand] = useState("");
   const [intent, setIntent] = useState<"save_report" | "book_call" | "price_alert">(defaultIntent);
+
+  // Reset the selected action whenever the workload crosses a savings band
+  // (e.g., switching from a high-savings preset to an already-lean stack).
+  useEffect(() => {
+    setIntent(defaultIntent);
+  }, [defaultIntent]);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [shareUrl, setShareUrl] = useState("");

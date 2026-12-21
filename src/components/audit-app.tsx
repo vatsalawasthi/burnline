@@ -223,7 +223,7 @@ export function AuditApp() {
         {/* Hero */}
         <section className="mb-12 max-w-3xl">
           <p className="mb-3 inline-block rounded border border-[#E4E1DA] bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#5F5D57]">
-            6 providers · verified pricing · no login
+            7 providers · verified pricing · no login
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-[#18181B] sm:text-5xl">
             Stop overpaying for LLM tokens.

@@ -5,15 +5,19 @@ let cachedClient: SupabaseClient | null | undefined;
 
 function getSupabase(): SupabaseClient | null {
   if (cachedClient !== undefined) return cachedClient;
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key || !/^https?:\/\//i.test(url)) {
     cachedClient = null;
     return null;
   }
-  cachedClient = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  try {
+    cachedClient = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  } catch {
+    cachedClient = null;
+  }
   return cachedClient;
 }
 
