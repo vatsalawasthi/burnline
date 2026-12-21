@@ -39,13 +39,21 @@ export async function POST(req: Request) {
   const slug = generateReportSlug(8);
   const createdAt = new Date().toISOString();
 
-  await savePublicReport({
-    slug,
-    createdAt,
-    workloadLines: parsed.data.workloadLines,
-    result,
-    enabledLevers: parsed.data.enabledLevers,
-  });
+  try {
+    await savePublicReport({
+      slug,
+      createdAt,
+      workloadLines: parsed.data.workloadLines,
+      result,
+      enabledLevers: parsed.data.enabledLevers,
+    });
+  } catch (err) {
+    console.error("[burnline:reports:db_error]", err);
+    return NextResponse.json(
+      { ok: false, message: "Could not save public report. Check server logs / Supabase config." },
+      { status: 500 },
+    );
+  }
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? new URL(req.url).origin;
   const shareUrl = `${baseUrl.replace(/\/$/, "")}/r/${slug}`;

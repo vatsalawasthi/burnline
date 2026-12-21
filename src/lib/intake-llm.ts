@@ -158,6 +158,8 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
       });
 
       if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error("[burnline:intake:upstream]", cfg.provider, cfg.model, res.status, errText.slice(0, 300));
         return {
           ok: false,
           code: "UPSTREAM_ERROR",
@@ -196,6 +198,8 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
       });
 
       if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error("[burnline:intake:upstream]", cfg.provider, cfg.model, res.status, errText.slice(0, 300));
         return {
           ok: false,
           code: "UPSTREAM_ERROR",
@@ -224,8 +228,7 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
           systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
           contents: [{ parts: [{ text: buildIntakeUserPrompt(description) }] }],
           generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 1000,
+            maxOutputTokens: 2048,
             responseMimeType: "application/json",
           },
         }),
@@ -233,6 +236,8 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
       });
 
       if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error("[burnline:intake:upstream]", cfg.provider, cfg.model, res.status, errText.slice(0, 300));
         return {
           ok: false,
           code: "UPSTREAM_ERROR",
