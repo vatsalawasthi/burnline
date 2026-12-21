@@ -220,10 +220,13 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
           ((json.usage.output_tokens ?? 0) / 1_000_000) * spec.outputPer1M;
       }
     } else {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`;
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": cfg.apiKey,
+        },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
           contents: [{ parts: [{ text: buildIntakeUserPrompt(description) }] }],
