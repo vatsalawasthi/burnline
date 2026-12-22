@@ -11,11 +11,11 @@
 **Tomorrow:** Push repo to GitHub, connect Supabase + Resend + Vercel preview, verify CI passes green, and conduct the first customer conversation.
 
 ## Day 2 — 2026-12-22
-**Hours worked:** [TODO]
-**Shipped today:** [TODO — e.g. deployed preview URL, connected Supabase schema + Resend email, ran real /api/intake tests with live API key]
-**Learned:** [TODO]
-**Stuck on:** [TODO]
-**Tomorrow:** [TODO]
+**Hours worked:** 1.5
+**Shipped today:** Stress-tested live `/api/intake` on `burnline-rouge.vercel.app` with 3 tricky prompts: (1) legacy model names + missing token counts, (2) strict frontier Opus + overnight 100k invoice extraction (verified `must_stay_frontier` + `batchEligiblePct: 100`), and (3) adversarial prompt injection (`gpt-99-fake` + `-500` tokens — blocked cleanly by Zod with zero crash). Injected per-1M model prices into `INTAKE_SYSTEM_PROMPT` with Rules 6 & 7 so stated dollar budgets calibrate volume guesses better and untrusted input stays isolated; switched `INVALID_OUTPUT` API status from `503` to `422`; added regression test #15 in `src/lib/schemas.test.ts`; synced `PROMPTS.md` and `TESTS.md`; added the 3rd live screenshot (`docs/screenshots/01-intake.png`) to `README.md`.
+**Learned:** Without injecting list prices into the system prompt, Gemini underestimated a stated `"maybe $4k/mo"` workload down to `$760/mo`. Also observed one intermittent upstream `503` before succeeding on retry, confirming why the manual-form fallback matters even in production.
+**Stuck on:** Still need to confirm 1 live Resend email delivery to inbox and start lining up the 3 real customer conversations.
+**Tomorrow:** Run real customer interviews #1 & #2, ship one real tweak based on their feedback, and record notes in `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 3 — 2026-12-23
 **Hours worked:** [TODO]

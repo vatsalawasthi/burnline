@@ -1,6 +1,6 @@
 # Automated Tests
 
-**Total:** 14 automated tests across 3 test files (assignment minimum: 8, including ≥5 on cost engine with a non-double-counting proof and ≥2 on LLM output validation).
+**Total:** 15 automated tests across 3 test files (assignment minimum: 8, including ≥5 on cost engine with a non-double-counting proof and ≥2 on LLM output validation).
 
 ## How to run
 
@@ -23,14 +23,15 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typech
 7. **`reports minimal savings honestly (<$50/mo) and never invents fake downgrade savings`** — Confirms lean workloads return `savingsBand: "minimal"` with honest messaging.
 8. **`applies Meterline's flat 20% committed capacity discount strictly on remaining spend`** — Verifies Meterline's add-on multiplies `optimisedMonthlySpend`, never the inflated baseline.
 
-### `src/lib/schemas.test.ts` (4 tests)
+### `src/lib/schemas.test.ts` (5 tests)
 
 9. **`accepts well-formed structured JSON output including fenced JSON`** — Confirms markdown-fenced JSON parses cleanly and preserves `inferredFields`.
 10. **`rejects hallucinated model IDs not present in the verified catalog`** — Verifies unknown IDs like `gpt-99-imaginary` trigger validation failure and fallback.
 11. **`rejects negative token counts and out-of-range percentages`** — Rejects `-200` input tokens and `120%` repeated prefix.
 12. **`fails gracefully on non-JSON prose or truncated output`** — Ensures plain prose or truncated LLM output returns `{ ok: false }` cleanly.
+13. **`blocks adversarial prompt-injection payloads with fake model IDs and negative tokens`** — Ensures injected `"gpt-99-fake"` + negative token values fail schema validation and never enter state.
 
 ### `src/lib/privacy.test.ts` (2 tests)
 
-13. **`strips email, companyName, role, and ipHash from public report projections`** — Serializes `sanitizePublicReport()` output and proves zero contact fields leak.
-14. **`blocks additional LLM calls once the hard daily spend cap is reached`** — Tracks $4.99 spent on a UTC day and verifies a $0.02 next call is rejected under the $5.00 hard ceiling.
+14. **`strips email, companyName, role, and ipHash from public report projections`** — Serializes `sanitizePublicReport()` output and proves zero contact fields leak.
+15. **`blocks additional LLM calls once the hard daily spend cap is reached`** — Tracks $4.99 spent on a UTC day and verifies a $0.02 next call is rejected under the $5.00 hard ceiling.

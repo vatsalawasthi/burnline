@@ -8,9 +8,9 @@
 
 ## Screenshots
 
+- ![Plain-English AI intake extraction with amber inferred review badges](./docs/screenshots/01-intake.png)
 - ![Dynamic Open Graph share card generated for /r/gsqm8h7z](./docs/screenshots/02-og-share-card.png)
 - ![Already-lean indie app mode (honest <$50/mo audit + price-drop alert)](./docs/screenshots/03-lean-mode.png)
-- `docs/screenshots/01-intake.png` — `[TODO: add screenshot of hero + extracted inferred badges]`
 
 ## Quick start
 
