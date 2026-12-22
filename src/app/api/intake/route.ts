@@ -66,13 +66,19 @@ export async function POST(req: Request) {
   }
 
   if (!outcome.ok) {
+    const status =
+      outcome.code === "TIMEOUT"
+        ? 504
+        : outcome.code === "INVALID_OUTPUT"
+          ? 422
+          : 503;
     return NextResponse.json(
       {
         ok: false,
         code: outcome.code,
         message: outcome.message,
       },
-      { status: outcome.code === "TIMEOUT" ? 504 : 503 },
+      { status },
     );
   }
 
