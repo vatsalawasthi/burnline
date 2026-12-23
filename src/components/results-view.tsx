@@ -7,10 +7,12 @@ import {
   ChevronUp,
   Copy,
   ExternalLink,
+  FileText,
   Info,
   Share2,
 } from "lucide-react";
 import { formatCompactNumber, formatPct, formatUsd } from "@/lib/format";
+import { formatAuditAsMarkdown } from "@/lib/markdown-export";
 import {
   QUALITY_LABELS,
   TASK_LABELS,
@@ -48,6 +50,7 @@ export function ResultsView({
   const [creatingShare, setCreatingShare] = useState(false);
   const [shareError, setShareError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedMd, setCopiedMd] = useState(false);
 
   async function handleCreateShareLink() {
     setCreatingShare(true);
@@ -84,6 +87,15 @@ export function ResultsView({
     await navigator.clipboard.writeText(target);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  }
+
+  async function handleCopyMarkdown() {
+    const targetUrl =
+      shareUrl || (shareSlug ? `${window.location.origin}/r/${shareSlug}` : undefined);
+    const md = formatAuditAsMarkdown(result, targetUrl);
+    await navigator.clipboard.writeText(md);
+    setCopiedMd(true);
+    setTimeout(() => setCopiedMd(false), 2000);
   }
 
   return (
@@ -159,49 +171,59 @@ export function ResultsView({
         </div>
 
         {/* Share bar */}
-        {!isPublicView && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E1DA] bg-[#FAF9F6] px-6 py-3">
-            <p className="text-xs text-[#5F5D57]">
-              * Meterline discount assumes a flat 20% committed-use rate off remaining spend.
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              {shareSlug ? (
-                <>
-                  <a
-                    href={`/r/${shareSlug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-[#D4D0C7] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#18181B] hover:border-[#18181B]"
-                  >
-                    /r/{shareSlug}
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E1DA] bg-[#FAF9F6] px-6 py-3">
+          <p className="text-xs text-[#5F5D57]">
+            * Meterline discount assumes a flat 20% committed-use rate off remaining spend.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyMarkdown}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#D4D0C7] bg-white px-3 py-1.5 text-xs font-medium text-[#18181B] transition hover:border-[#18181B]"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              {copiedMd ? "Copied summary" : "Copy Markdown"}
+            </button>
+            {!isPublicView && (
+              <>
+                {shareSlug ? (
+                  <>
+                    <a
+                      href={`/r/${shareSlug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#D4D0C7] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#18181B] hover:border-[#18181B]"
+                    >
+                      /r/{shareSlug}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyShare}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+                    >
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      {copied ? "Copied" : "Copy link"}
+                    </button>
+                  </>
+                ) : (
                   <button
                     type="button"
-                    onClick={handleCopyShare}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+                    onClick={handleCreateShareLink}
+                    disabled={creatingShare}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#18181B] bg-white px-3 py-1.5 text-xs font-medium text-[#18181B] transition hover:bg-[#18181B] hover:text-white disabled:opacity-60"
                   >
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    {copied ? "Copied" : "Copy link"}
+                    <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {creatingShare ? "Creating link..." : "Create public share link"}
                   </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleCreateShareLink}
-                  disabled={creatingShare}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#18181B] bg-white px-3 py-1.5 text-xs font-medium text-[#18181B] transition hover:bg-[#18181B] hover:text-white disabled:opacity-60"
-                >
-                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {creatingShare ? "Creating link..." : "Create public share link"}
-                </button>
-              )}
-              {shareError && (
-                <span className="text-xs font-medium text-[#B45309]">{shareError}</span>
-              )}
-            </div>
+                )}
+                {shareError && (
+                  <span className="text-xs font-medium text-[#B45309]">{shareError}</span>
+                )}
+              </>
+            )}
           </div>
-        )}
+        </div>
       </section>
 
       {/* Honest conditional banner for high (>=$1,000/mo) or minimal (<$50/mo) */}

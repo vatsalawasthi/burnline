@@ -272,6 +272,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
+                <p className="mt-1 text-[11px] text-[#78756E]">Total API calls/mo</p>
               </div>
 
               {/* Avg input tokens */}
@@ -298,6 +299,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
+                <p className="mt-1 text-[11px] text-[#78756E]">~1,000 tok ≈ 750 words</p>
               </div>
 
               {/* Avg output tokens */}
@@ -324,6 +326,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
+                <p className="mt-1 text-[11px] text-[#78756E]">Reply length</p>
               </div>
 
               {/* Repeated prefix % & Batch % stacked compactly */}
@@ -357,6 +360,7 @@ export function WorkloadEditor({
                     title="Share of input tokens that is a repeated system prompt or shared context"
                     className="w-full rounded-md border border-[#D4D0C7] bg-white px-2 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                   />
+                  <p className="mt-1 text-[11px] text-[#78756E]">Shared prompt</p>
                 </div>
                 <div>
                   <label
@@ -387,6 +391,7 @@ export function WorkloadEditor({
                     title="Share of requests that can wait up to 24 hours"
                     className="w-full rounded-md border border-[#D4D0C7] bg-white px-2 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                   />
+                  <p className="mt-1 text-[11px] text-[#78756E]">Can wait 24h</p>
                 </div>
               </div>
             </div>

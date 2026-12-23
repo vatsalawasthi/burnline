@@ -221,22 +221,34 @@ export async function runPlainEnglishIntake(description: string): Promise<Intake
       }
     } else {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": cfg.apiKey,
+      const payload = JSON.stringify({
+        systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
+        contents: [{ parts: [{ text: buildIntakeUserPrompt(description) }] }],
+        generationConfig: {
+          maxOutputTokens: 2048,
+          responseMimeType: "application/json",
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
-          contents: [{ parts: [{ text: buildIntakeUserPrompt(description) }] }],
-          generationConfig: {
-            maxOutputTokens: 2048,
-            responseMimeType: "application/json",
-          },
-        }),
+      });
+      const headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": cfg.apiKey,
+      };
+      let res = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: payload,
         signal: controller.signal,
       });
+      // Retry once on transient overload (503) before falling back to manual form.
+      if (res.status === 503) {
+        await new Promise((r) => setTimeout(r, 400));
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: payload,
+          signal: controller.signal,
+        });
+      }
 
       if (!res.ok) {
         const errText = await res.text().catch(() => "");
