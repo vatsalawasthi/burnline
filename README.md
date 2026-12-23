@@ -44,7 +44,7 @@ See [`.env.example`](./.env.example) for the complete list:
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | One matching provider | Server-only key for `/api/intake` |
 | `LLM_DAILY_SPEND_CAP_USD` | No (hard-capped at `5.00`) | Daily USD safety ceiling enforced server-side |
 | `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` | Yes | Postgres storage for reports, leads, rate limits, spend cap |
-| `RESEND_API_KEY` & `RESEND_FROM_EMAIL` | Yes | Transactional email with saved report link |
+| `RESEND_API_KEY` & `RESEND_FROM_EMAIL` | Yes | Transactional email with saved report link (`onboarding@resend.dev` sandbox only delivers to the Resend account email until a domain is verified) |
 | `IP_HASH_SALT` | Yes | Salt for SHA-256 IP hashing before rate-limit storage |
 
 ### Deploy (Vercel + Supabase + Resend)

@@ -1,6 +1,6 @@
 # Automated Tests
 
-**Total:** 15 automated tests across 3 test files (assignment minimum: 8, including ≥5 on cost engine with a non-double-counting proof and ≥2 on LLM output validation).
+**Total:** 16 automated tests across 4 test files (assignment minimum: 8, including ≥5 on cost engine with a non-double-counting proof and ≥2 on LLM output validation).
 
 ## How to run
 
@@ -35,3 +35,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typech
 
 14. **`strips email, companyName, role, and ipHash from public report projections`** — Serializes `sanitizePublicReport()` output and proves zero contact fields leak.
 15. **`blocks additional LLM calls once the hard daily spend cap is reached`** — Tracks $4.99 spent on a UTC day and verifies a $0.02 next call is rejected under the $5.00 hard ceiling.
+
+### `src/lib/markdown-export.test.ts` (1 test)
+
+16. **`formats a clean Slack/Notion summary with totals, levers, line items, and optional URL`** — Verifies exported Markdown includes headline spend/savings, lever breakdown, per-line transitions, and the optional public share link with zero PII.

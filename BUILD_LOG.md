@@ -18,11 +18,11 @@
 **Tomorrow:** Run real customer interviews #1 & #2, ship one real tweak based on their feedback, and record notes in `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 3 — 2026-12-23
-**Hours worked:** [TODO]
-**Shipped today:** [TODO — e.g. interviewed user #1/#2, refined UI/copy or intake prompt based on real feedback, tested failure/timeout fallback]
-**Learned:** [TODO]
-**Stuck on:** [TODO]
-**Tomorrow:** [TODO]
+**Hours worked:** 1.5
+**Shipped today:** Added one-click **"Copy Markdown"** export (`src/lib/markdown-export.ts` + button on both results and `/r/[slug]` pages) so eng leads can paste audits straight into Slack, Notion, or PRs. Replaced hover-only tooltips in `WorkloadEditor` with always-visible mobile-friendly helper hints (`Total API calls/mo`, `~1,000 tok ≈ 750 words`, `Reply length`, `Shared prompt`, `Can wait 24h`). Added unit test #16 (`markdown-export.test.ts`), added a single 400ms retry on transient Gemini HTTP `503` responses in `intake-llm.ts`, documented the Resend sandbox domain limitation in `README.md`, and synced `TESTS.md`.
+**Learned:** Live re-testing of `/api/intake` hit two upstream `503` responses (gracefully falling back to the manual form with zero console errors), reinforcing both the manual-fallback contract and a lightweight single retry for transient overload.
+**Stuck on:** Need to check Vercel Runtime Logs for the latest `[burnline:intake:upstream]` line, verify one live Resend email delivery, and complete the 3 real customer interviews.
+**Tomorrow:** Run Lighthouse mobile audit on `burnline-rouge.vercel.app`, fix any accessibility/performance findings, confirm live Resend delivery + Gemini `503` log cause, and integrate interview notes.
 
 ## Day 4 — 2026-12-24
 **Hours worked:** [TODO]
