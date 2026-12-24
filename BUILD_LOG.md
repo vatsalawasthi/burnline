@@ -32,11 +32,11 @@
 **Tomorrow:** Process real interview replies into `CUSTOMER_CONVERSATIONS.md` (or send 5 follow-ups if needed), personalize `RETRO.md`, and hit commit Day 5/5.
 
 ## Day 5 — 2026-12-25
-**Hours worked:** [TODO]
-**Shipped today:** [TODO — e.g. completed user interview #3, updated CUSTOMER_CONVERSATIONS.md + RETRO.md honestly, captured 3+ screenshots]
-**Learned:** [TODO]
-**Stuck on:** [TODO]
-**Tomorrow:** [TODO]
+**Hours worked:** 1
+**Shipped today:** Added a branded Swiss-ledger 404 page (`src/app/r/[slug]/not-found.tsx`) for invalid/mistyped shared report links instead of Next.js's default 404 screen. Verified Day 4 fixes live (`icon.svg` favicon, `robots.txt`, `sitemap.xml`, WCAG AA contrast, and `44×44px` mobile tap targets). Drafted concrete, honest answers for `RETRO.md` grounded in the real bugs and prompt catches from Days 1–4. Hit **5/5 distinct calendar commit days** (`Dec 21–25`).
+**Learned:** Small finish details—branded 404s, working favicons, exact WCAG contrast pairs on off-white backgrounds, and real `service_role` SQL grants—separate a demo project from a product you'd actually launch on HN.
+**Stuck on:** Still waiting on replies from real paying LLM API users for `CUSTOMER_CONVERSATIONS.md` (need to follow up on LinkedIn / India dev communities / Discord on Dec 26).
+**Tomorrow:** Final pricing URL spot-check, finalize `CUSTOMER_CONVERSATIONS.md` + personal 1–10 ratings in `RETRO.md`, record 90-second demo video, verify green CI, and submit before 11:59 PM IST.
 
 ## Day 6 — 2026-12-26
 **Hours worked:** [TODO]
