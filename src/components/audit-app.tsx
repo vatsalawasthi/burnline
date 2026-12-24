@@ -196,7 +196,7 @@ export function AuditApp() {
             <span className="font-mono text-sm font-semibold tracking-wider text-[#18181B]">
               BURNLINE
             </span>
-            <span className="hidden text-xs text-[#78756E] sm:inline">
+            <span className="hidden text-xs text-[#5F5D57] sm:inline">
               by Meterline (fictional)
             </span>
           </div>
@@ -210,7 +210,7 @@ export function AuditApp() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 text-[#78756E] hover:text-[#18181B]"
+              className="inline-flex items-center gap-1 text-[#5F5D57] hover:text-[#18181B]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               Reset
@@ -266,11 +266,11 @@ export function AuditApp() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder={SAMPLE_PLAIN_ENGLISH}
-            className="w-full resize-y rounded-lg border border-[#D4D0C7] bg-[#FAF9F6] px-3.5 py-2.5 text-sm leading-relaxed text-[#18181B] placeholder:text-[#9C988F] focus:border-[#0F6B4E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
+            className="w-full resize-y rounded-lg border border-[#D4D0C7] bg-[#FAF9F6] px-3.5 py-2.5 text-sm leading-relaxed text-[#18181B] placeholder:text-[#6B6760] focus:border-[#0F6B4E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
           />
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-xs text-[#78756E] tabular-nums">
+            <span className="font-mono text-xs text-[#5F5D57] tabular-nums">
               {description.length}/{MAX_INTAKE_CHARS} chars · Only step that calls an LLM ($5/day
               safety cap)
             </span>
@@ -386,7 +386,7 @@ export function AuditApp() {
           </dl>
         </section>
 
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E1DA] pt-6 text-xs text-[#78756E]">
+        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E1DA] pt-6 text-xs text-[#5F5D57]">
           <span>
             <strong className="font-mono text-[#18181B]">BURNLINE</strong> · Free LLM cost audit
             built for Meterline (fictional company).

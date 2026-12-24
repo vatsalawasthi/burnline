@@ -105,7 +105,7 @@ export function WorkloadEditor({
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE9E2] pb-3">
               <div className="flex min-w-[200px] flex-1 items-center gap-2">
-                <span className="font-mono text-xs text-[#78756E]">0{index + 1}</span>
+                <span className="font-mono text-xs text-[#5F5D57]">0{index + 1}</span>
                 <input
                   type="text"
                   value={line.name}
@@ -121,7 +121,7 @@ export function WorkloadEditor({
                   type="button"
                   onClick={() => handleDuplicate(index)}
                   aria-label={`Duplicate ${line.name}`}
-                  className="rounded p-1.5 text-[#78756E] hover:bg-[#F3F1EC] hover:text-[#18181B]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded text-[#5F5D57] hover:bg-[#F3F1EC] hover:text-[#18181B] sm:h-8 sm:w-8"
                   title="Duplicate line"
                 >
                   <Copy className="h-4 w-4" aria-hidden="true" />
@@ -131,7 +131,7 @@ export function WorkloadEditor({
                   onClick={() => handleRemove(index)}
                   disabled={lines.length <= 1}
                   aria-label={`Remove ${line.name}`}
-                  className="rounded p-1.5 text-[#78756E] hover:bg-[#FEF2F2] hover:text-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded text-[#5F5D57] hover:bg-[#FEF2F2] hover:text-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
                   title="Remove line"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
-                <p className="mt-1 text-[11px] text-[#78756E]">Total API calls/mo</p>
+                <p className="mt-1 text-[11px] text-[#5F5D57]">Total API calls/mo</p>
               </div>
 
               {/* Avg input tokens */}
@@ -299,7 +299,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
-                <p className="mt-1 text-[11px] text-[#78756E]">~1,000 tok ≈ 750 words</p>
+                <p className="mt-1 text-[11px] text-[#5F5D57]">~1,000 tok ≈ 750 words</p>
               </div>
 
               {/* Avg output tokens */}
@@ -326,7 +326,7 @@ export function WorkloadEditor({
                   }
                   className="w-full rounded-md border border-[#D4D0C7] bg-white px-2.5 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                 />
-                <p className="mt-1 text-[11px] text-[#78756E]">Reply length</p>
+                <p className="mt-1 text-[11px] text-[#5F5D57]">Reply length</p>
               </div>
 
               {/* Repeated prefix % & Batch % stacked compactly */}
@@ -360,7 +360,7 @@ export function WorkloadEditor({
                     title="Share of input tokens that is a repeated system prompt or shared context"
                     className="w-full rounded-md border border-[#D4D0C7] bg-white px-2 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                   />
-                  <p className="mt-1 text-[11px] text-[#78756E]">Shared prompt</p>
+                  <p className="mt-1 text-[11px] text-[#5F5D57]">Shared prompt</p>
                 </div>
                 <div>
                   <label
@@ -391,7 +391,7 @@ export function WorkloadEditor({
                     title="Share of requests that can wait up to 24 hours"
                     className="w-full rounded-md border border-[#D4D0C7] bg-white px-2 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
                   />
-                  <p className="mt-1 text-[11px] text-[#78756E]">Can wait 24h</p>
+                  <p className="mt-1 text-[11px] text-[#5F5D57]">Can wait 24h</p>
                 </div>
               </div>
             </div>

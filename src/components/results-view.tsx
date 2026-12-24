@@ -296,7 +296,7 @@ export function ResultsView({
                   className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                     active
                       ? "border-[#0F6B4E] bg-[#ECF5F1] text-[#0B543D]"
-                      : "border-[#E4E1DA] bg-[#FAF9F6] text-[#78756E] hover:text-[#18181B]"
+                      : "border-[#E4E1DA] bg-[#FAF9F6] text-[#5F5D57] hover:text-[#18181B]"
                   }`}
                 >
                   {active ? "✓ " : ""}
@@ -385,7 +385,7 @@ export function ResultsView({
                   <span className="font-mono text-xs text-[#5F5D57] tabular-nums">
                     ({formatUsd(line.baselineMonthlyCost)}/mo)
                   </span>
-                  <ArrowRight className="h-4 w-4 text-[#78756E]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#5F5D57]" aria-hidden="true" />
                   <span className="font-semibold text-[#0F6B4E]">
                     {line.primaryTargetModel.name}
                     {line.easyRouteModel
@@ -442,7 +442,7 @@ export function ResultsView({
                       <tr key={opt.model.id} className="align-top">
                         <td className="py-2.5 pr-3">
                           <span className="font-medium text-[#18181B]">{opt.model.name}</span>
-                          <span className="ml-1.5 text-xs text-[#78756E]">
+                          <span className="ml-1.5 text-xs text-[#5F5D57]">
                             {opt.model.providerLabel}
                           </span>
                           {opt.isRecommended && (

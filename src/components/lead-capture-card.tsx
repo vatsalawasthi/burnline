@@ -209,13 +209,13 @@ export function LeadCaptureCard({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="alex@company.com"
-              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#9C988F] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
+              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#6B6760] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
             />
           </div>
 
           <div>
             <label htmlFor="lead-company" className="mb-1 block text-xs font-medium text-[#3F3F46]">
-              Company <span className="text-[#78756E]">(optional, stripped from public URL)</span>
+              Company <span className="text-[#5F5D57]">(optional, stripped from public URL)</span>
             </label>
             <input
               id="lead-company"
@@ -223,13 +223,13 @@ export function LeadCaptureCard({
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Acme Labs"
-              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#9C988F] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
+              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#6B6760] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
             />
           </div>
 
           <div>
             <label htmlFor="lead-role" className="mb-1 block text-xs font-medium text-[#3F3F46]">
-              Role <span className="text-[#78756E]">(optional)</span>
+              Role <span className="text-[#5F5D57]">(optional)</span>
             </label>
             <input
               id="lead-role"
@@ -237,13 +237,13 @@ export function LeadCaptureCard({
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="CTO / Staff Engineer"
-              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#9C988F] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
+              className="w-full rounded-md border border-[#D4D0C7] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#6B6760] focus:border-[#0F6B4E] focus:outline-none focus:ring-2 focus:ring-[#0F6B4E]/20"
             />
           </div>
 
           <div>
             <label htmlFor="lead-spend" className="mb-1 block text-xs font-medium text-[#3F3F46]">
-              Monthly LLM spend <span className="text-[#78756E]">(optional)</span>
+              Monthly LLM spend <span className="text-[#5F5D57]">(optional)</span>
             </label>
             <select
               id="lead-spend"
