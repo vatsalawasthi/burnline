@@ -25,11 +25,11 @@
 **Tomorrow:** Run Lighthouse mobile audit on `burnline-rouge.vercel.app`, fix any accessibility/performance findings, confirm live Resend delivery + Gemini `503` log cause, and integrate interview notes.
 
 ## Day 4 — 2026-12-24
-**Hours worked:** [TODO]
-**Shipped today:** [TODO — e.g. ran Lighthouse mobile audit, tuned accessibility/contrast/focus, added any missing polish]
-**Learned:** [TODO]
-**Stuck on:** [TODO]
-**Tomorrow:** [TODO]
+**Hours worked:** 1
+**Shipped today:** Audited `burnline-rouge.vercel.app` at mobile viewport (`390×844`): confirmed zero horizontal overflow, zero console errors, 12/12 subresources `200`, and contained table scrolling. Fixed 4 real polish/accessibility gaps caught in the audit: (1) added custom SVG favicon (`src/app/icon.svg`) to resolve the `/favicon.ico` `404`, (2) upgraded muted text (`#78756E` → `#5F5D57`, raising contrast on `#FAF9F6` from `4.37:1` to `6.25:1`) and placeholders (`#9C988F` → `#6B6760`) to pass WCAG AA, (3) bumped mobile `Duplicate`/`Remove` icon buttons from `28×28px` to `44×44px` tap targets (`sm:h-8 sm:w-8` on desktop), and (4) added `robots.ts`, `sitemap.ts`, and `viewport.themeColor`. *(Also confirmed live Resend transactional email delivery from late Day 3: `/r/qcz7jr5r` landed directly in primary Gmail inbox.)*
+**Learned:** Subtle warm-gray text (`#78756E`) passes AA on pure white (`4.60:1`) but quietly dips below `4.5:1` on off-white paper (`#FAF9F6`, `4.37:1`)—checking actual rendered hex pairs caught it immediately.
+**Stuck on:** Waiting on replies from the 9 Show HN founder outreach emails sent on Day 3 for `CUSTOMER_CONVERSATIONS.md`.
+**Tomorrow:** Process real interview replies into `CUSTOMER_CONVERSATIONS.md` (or send 5 follow-ups if needed), personalize `RETRO.md`, and hit commit Day 5/5.
 
 ## Day 5 — 2026-12-25
 **Hours worked:** [TODO]
