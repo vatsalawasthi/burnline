@@ -170,7 +170,13 @@ export function ResultsView({
           </div>
         </div>
 
-        {/* Share bar */}
+        {result.savingsPct >= 70 && result.savingsBand !== "minimal" && (
+          <div className="border-t border-[#E4E1DA] bg-[#FFFBEB] px-6 py-2.5 text-xs text-[#92400E]">
+            <strong>Heads-up on big cuts ({formatPct(result.savingsPct)}):</strong> Benchmark the
+            recommended model on 50–100 real production examples (accuracy, latency, edge cases)
+            before switching traffic.
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E1DA] bg-[#FAF9F6] px-6 py-3">
           <p className="text-xs text-[#5F5D57]">
             * Meterline discount assumes a flat 20% committed-use rate off remaining spend.
@@ -424,9 +430,20 @@ export function ResultsView({
 
               {/* Top 3 model options comparison table */}
               <div className="overflow-x-auto bg-[#FAF9F6]/60 px-5 py-4 sm:px-6">
-                <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#5F5D57]">
-                  Top 3 qualifying models for this line
-                </p>
+                <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#5F5D57]">
+                    Top 3 qualifying models for this line
+                  </p>
+                  <p className="text-[11px] text-[#5F5D57]">
+                    Filtered to{" "}
+                    {line.qualityRequirement === "must_stay_frontier"
+                      ? "Frontier (Tier 3)"
+                      : line.qualityRequirement === "good_enough"
+                        ? "Capable+ (Tier 2–3)"
+                        : "all tiers (Tier 1–3)"}{" "}
+                    for {TASK_LABELS[line.taskType]}
+                  </p>
+                </div>
                 <table className="w-full min-w-[600px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-[#E4E1DA] text-xs text-[#5F5D57]">

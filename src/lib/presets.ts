@@ -38,7 +38,7 @@ export const PRESETS: {
   {
     id: "saas-support",
     label: "Support bot + ticket tagger",
-    description: "Classic over-provisioned SaaS stack (~$3.5k+/mo baseline)",
+    description: "Classic over-provisioned SaaS stack (~$2.9k/mo baseline)",
     lines: DEFAULT_WORKLOAD_LINES,
   },
   {

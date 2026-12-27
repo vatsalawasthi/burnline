@@ -131,7 +131,7 @@ export default async function PublicReportPage({
                 How much is your own LLM bill burning?
               </h2>
               <p className="mt-1.5 max-w-xl text-sm text-zinc-300">
-                Paste a two-sentence description or plug in token counts across six providers.
+                Paste a two-sentence description or plug in token counts across seven providers.
                 Deterministic cost math, verified pricing, shareable link in 60 seconds.
               </p>
             </div>
