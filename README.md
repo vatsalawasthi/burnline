@@ -4,7 +4,7 @@
 
 - **Live URL:** https://burnline-rouge.vercel.app/
 - **Example public report:** https://burnline-rouge.vercel.app/r/gsqm8h7z
-- **Demo video:** `[REPLACE_WITH_LOOM_OR_YOUTUBE_LINK]`
+- **Demo video:** https://www.loom.com/share/6b36f9fd038b49c3b7aa610d3f3f78bd
 
 ## Screenshots
 
