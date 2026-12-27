@@ -32,16 +32,17 @@
 
 ## Conversation 2
 
-- **Name or initials:** `[TODO]`
-- **Role:** `[TODO]`
-- **Company stage:** `[TODO]`
-- **Approximate monthly LLM spend:** `[TODO]`
-- **Direct quotes (3+ required):**
-  1. `"[TODO — exact quote]"`
-  2. `"[TODO — exact quote]"`
-  3. `"[TODO — exact quote]"`
-- **Most surprising thing they said:** `[TODO]`
-- **What it changed in Burnline:** `[TODO]`
+- **Name or initials:** Swapnil
+- **Role:** Software Engineer (building Agents, Skills, guardrails, and Superagent on Magnus by Simpplr)
+- **Company stage:** Growth-stage enterprise SaaS (Simpplr)
+- **Approximate monthly LLM spend:** Not disclosed publicly *(uses production LLM workflows at Simpplr plus personal OpenRouter / Claude Code / Hugging Face experimentation)*
+- **Direct quotes:**
+  1. `"The biggest challenge isn't finding a cheaper model. It's ensuring that switching doesn't introduce subtle regressions in instruction following, tool-calling accuracy, structured outputs, or overall reliability."`
+  2. `"The initial $2,858/month estimate appears before configuring a workload. If these are demo values, explicitly labelling them would help establish trust."`
+  3. `"A savings percentage alone isn't enough to justify changing a production workflow. The report should make it easy for another engineer to independently understand and validate the recommendation."`
+  4. `"Can we reduce the cost of an AI workflow without compromising the experience we're building?"`
+- **Most surprising thing he said:** Even on a strong tool, showing a realistic pre-loaded dollar number (`$2,858/mo`) *without explicitly saying "sample values"* made him hesitate to trust it. He also highlighted that single-request token averages miss agentic multi-call retries, tool execution overhead, and reasoning chains—making trace-based modeling the real next step beyond MVP.
+- **What it changed in Burnline:** (1) Explicitly labeled the pre-loaded starter workload as `"Pre-loaded with sample values"` in `src/components/audit-app.tsx`; (2) surfaced the assumed **`95% hit / 5% miss`** caching rate directly inside `src/components/lever-chart.tsx`; and (3) upgraded `Copy Markdown` (`src/lib/markdown-export.ts`) to include per-line trade-off notes, lever assumptions, and the verified `PRICING_SOURCES.md` link so engineers can validate recommendations before sharing.
 
 ---
 
