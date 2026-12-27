@@ -15,8 +15,12 @@ Every price in `src/lib/models.ts` traces directly to an official pricing page b
 ## Anthropic
 - `claude-fable-5-2`: input $8.00 / output $40.00 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
 - Prompt caching (`claude-fable-5-2`): write $10.00 (5m) / $16.00 (1h) / read $0.20 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
+- `claude-opus-5-6`: input $4.00 / output $20.00 per 1M tokens (released 2026-12-21; same list rate as Opus 5.5) — https://claude.com/pricing — checked 2026-12-27
+- Prompt caching (`claude-opus-5-6`): write $5.00 (5m) / $8.00 (1h) / read $0.20 per 1M tokens — https://claude.com/pricing — checked 2026-12-27
 - `claude-opus-5-5`: input $4.00 / output $20.00 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
 - Prompt caching (`claude-opus-5-5`): write $5.00 (5m) / read $0.20 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
+- `claude-sonnet-5-6`: input $2.00 / output $10.00 per 1M tokens (released 2026-12-21; same list rate as Sonnet 5.5) — https://claude.com/pricing — checked 2026-12-27
+- Prompt caching (`claude-sonnet-5-6`): write $2.50 (5m) / $4.00 (1h) / read $0.10 per 1M tokens — https://claude.com/pricing — checked 2026-12-27
 - `claude-sonnet-5-5`: input $2.00 / output $10.00 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
 - Prompt caching (`claude-sonnet-5-5`): write $2.50 (5m) / read $0.10 per 1M tokens — https://claude.com/pricing — checked 2026-12-21
 - `claude-haiku-5-5`: input $0.10 / output $0.50 per 1M tokens (≤100K tokens; $0.50/$2.50 above 100K) — https://claude.com/pricing — checked 2026-12-21

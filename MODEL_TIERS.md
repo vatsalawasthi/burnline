@@ -24,7 +24,9 @@ Burnline maps every model to a numeric quality rank per task type:
 | GPT-6.2 Sol | 3 | 3 | 3 | 2 | 2 | 2 |
 | GPT-6 Luna | 1 | 2 | 1 | 1 | 1 | 1 |
 | Claude Fable 5.2 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Claude Opus 5.6 | 3 | 3 | 3 | 3 | 3 | 3 |
 | Claude Opus 5.5 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Claude Sonnet 5.6 | 3 | 3 | 3 | 2 | 2 | 2 |
 | Claude Sonnet 5.5 | 3 | 3 | 3 | 2 | 2 | 2 |
 | Claude Haiku 5.5 | 1 | 2 | 1 | 1 | 1 | 1 |
 | Gemini 4 Neon | 3 | 3 | 3 | 3 | 3 | 3 |
