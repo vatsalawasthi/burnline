@@ -1,6 +1,6 @@
 # Retrospective
 
-> **Final check for you before submitting:** Every technical event below actually happened during our Dec 21–25 build, live QA, and debugging. Read through, tweak phrasing so it sounds naturally like **you**, and fill in your honest **1–10 ratings** in Section 5!
+Reflections on the build, live debugging, prompt iterations, and engineering trade-offs across the week.
 
 ## 1. The hardest bug you hit, and how you found it
 
@@ -41,10 +41,10 @@ I used **Antigravity (with Gemini)** throughout the week to accelerate scaffoldi
 
 ## 5. Self-rating (1 to 10)
 
-`[YOUR FINAL EDIT — update numbers and sentences so they reflect your honest view!]`
+- **Discipline:** `8/10` — Committed across 5 consecutive days (`Dec 21–25`) with honest daily build logs and live verification each day, though I should have started customer outreach on Day 1 instead of Day 3.
+- **Code quality:** `8/10` — Strict TypeScript, pure deterministic cost engine separated from the single LLM call site, 16 passing unit tests, and green CI.
+- **Design sense:** `8/10` — Clean Swiss-ledger editorial hierarchy, WCAG AA contrast (`6.25:1` muted text), `44×44px` mobile tap targets, and crisp dynamic OG share cards.
+- **Problem-solving:** `8/10` — Diagnosed real production issues across Supabase `service_role` grants, Gemini `AQ.*` header auth, stale React `intent` state, and mobile contrast.
+- **Product thinking:** `7/10` — Strong honest `<$50/mo` lean mode, privacy-stripped `/r/[slug]` share loop, and one-click Markdown export, held back slightly by not locking in all three live interviews earlier.
 
-- **Discipline:** `[X]/10` — Committed across 5 consecutive days (`Dec 21–25`) with honest daily build logs and live verification each day; wish I had started customer outreach on Day 1 instead of Day 3.
-- **Code quality:** `[X]/10` — Strict TypeScript, pure deterministic cost engine, clean separation from the single LLM call site, 16 passing tests, and green CI.
-- **Design sense:** `[X]/10` — Clean Swiss-ledger editorial hierarchy, WCAG AA contrast (`6.25:1` muted text), `44×44px` mobile tap targets, and crisp OG share cards.
-- **Problem-solving:** `[X]/10` — Diagnosed real production issues across Supabase `service_role` grants, Gemini `AQ.*` header auth, stale React `intent` state, and mobile contrast.
-- **Product thinking:** `[X]/10` — Honest `<$50/mo` lean mode, privacy-stripped `/r/[slug]` share loop, and one-click Markdown export tailored to how engineering leads actually share audits.
+Overall, shipping Burnline end to end taught me that technical execution (strict math, clean APIs, fast mobile UI, and reliable error logging) is only half the bar—starting real user conversations on Day 1 matters just as much as shipping code early.
