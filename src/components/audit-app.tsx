@@ -312,7 +312,8 @@ export function AuditApp() {
                 Your LLM workloads
               </h2>
               <p className="mt-0.5 text-sm text-[#5F5D57]">
-                Form state saves automatically in your browser.
+                Pre-loaded with sample values — edit any field or paste your own above. Saves
+                automatically in your browser.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

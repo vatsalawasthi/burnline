@@ -38,7 +38,7 @@ export function LeverChart({ result }: LeverChartProps) {
       amount: result.levers.caching,
       color: "#4C9A7F",
       textColor: "text-[#2E6E58]",
-      description: "Reusing repeated system prompts and shared context on target models",
+      description: "Reusing repeated system prompts on target models (assumes 95% hit / 5% cold-miss write rate)",
     },
     {
       label: "Batch / off-peak",
@@ -160,7 +160,10 @@ export function LeverChart({ result }: LeverChartProps) {
       </div>
 
       <p className="mt-5 border-t border-[#ECE9E2] pt-3.5 text-xs text-[#5F5D57]">
-        Optional add-on (not included in self-serve bar above): Meterline&apos;s flat{" "}
+        Caching assumes a{" "}
+        <span className="font-mono font-medium text-[#18181B]">95% hit / 5% miss</span> rate on
+        repeated prefix tokens above each provider&apos;s minimum length. Optional add-on (not in
+        bar above): Meterline&apos;s flat{" "}
         <span className="font-mono font-medium text-[#18181B]">
           {result.meterlineDiscountPct}%
         </span>{" "}

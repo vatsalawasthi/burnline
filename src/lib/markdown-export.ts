@@ -28,12 +28,19 @@ export function formatAuditAsMarkdown(
     const route = line.easyRouteModel
       ? ` + ${line.routingEasySharePct}% routed to ${line.easyRouteModel.name}`
       : "";
-    return `- **${line.lineName}** (${TASK_LABELS[line.taskType]}): ${line.currentModel.name} (${formatUsd(line.baselineMonthlyCost)}/mo) → ${line.primaryTargetModel.name}${route} (${formatUsd(line.optimisedMonthlyCost)}/mo)`;
+    return `- **${line.lineName}** (${TASK_LABELS[line.taskType]}): ${line.currentModel.name} (${formatUsd(line.baselineMonthlyCost)}/mo) → ${line.primaryTargetModel.name}${route} (${formatUsd(line.optimisedMonthlyCost)}/mo)\n  - *Trade-off:* ${line.primaryTargetModel.tradeoffNote}`;
   });
 
-  const parts = [header, leverLine, "", ...lineItems];
+  const parts = [
+    header,
+    leverLine,
+    "",
+    ...lineItems,
+    "",
+    "*Assumptions: sequential non-double-counting order (downgrade → routing → caching at 95% hit/5% miss → batch/off-peak). Pricing verified Dec 2026 — https://github.com/vatsalawasthi/burnline/blob/main/PRICING_SOURCES.md*",
+  ];
   if (shareUrl) {
-    parts.push("", `Public report (no email/company shown): ${shareUrl}`);
+    parts.push(`Public report (no email/company shown): ${shareUrl}`);
   }
   return parts.join("\n");
 }
