@@ -246,6 +246,9 @@ export function WorkloadEditor({
                     ),
                   )}
                 </select>
+                <p className="mt-1 text-[11px] text-[#5F5D57]">
+                  Min quality tier before switching
+                </p>
               </div>
 
               {/* Requests / month */}

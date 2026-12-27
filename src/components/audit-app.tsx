@@ -22,14 +22,20 @@ interface StoredState {
   levers: LeverToggles;
 }
 
-const FAQS = [
+const PRICING_SOURCES_URL =
+  "https://github.com/vatsalawasthi/burnline/blob/main/PRICING_SOURCES.md";
+const MODEL_TIERS_URL =
+  "https://github.com/vatsalawasthi/burnline/blob/main/MODEL_TIERS.md";
+
+const FAQS: { q: string; a: string; link?: { label: string; href: string } }[] = [
   {
     q: "Is my data stored?",
-    a: "Form inputs stay in your browser's localStorage until you click Save report or Create public share link. Public share links never include your email or company name.",
+    a: "Form inputs stay in your browser's localStorage until you click Save report or Create public share link. Public share links never include your email or company name. If you use the optional plain-English box, only that text is sent to our server-side Google Gemini parser.",
   },
   {
     q: "How accurate is this?",
-    a: "Pricing comes straight from each provider's published per-token page (verified Dec 2026 in PRICING_SOURCES.md). Real bills can differ slightly with retries, tool overhead, or reasoning tokens — treat this as a defensible order-of-magnitude audit.",
+    a: "Pricing comes straight from each provider's published per-token page (verified Dec 2026). Real bills can differ slightly with retries, tool overhead, or reasoning tokens — treat this as a defensible order-of-magnitude audit.",
+    link: { label: "Inspect PRICING_SOURCES.md →", href: PRICING_SOURCES_URL },
   },
   {
     q: "Do you use AI to calculate the costs?",
@@ -271,8 +277,8 @@ export function AuditApp() {
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs text-[#5F5D57] tabular-nums">
-              {description.length}/{MAX_INTAKE_CHARS} chars · Only step that calls an LLM ($5/day
-              safety cap)
+              {description.length}/{MAX_INTAKE_CHARS} chars · Sent server-side to{" "}
+              <strong>Google Gemini</strong> (only step calling an LLM; $5/day cap, not stored)
             </span>
             <button
               type="button"
@@ -359,7 +365,24 @@ export function AuditApp() {
                 Your cost audit
               </h2>
               <span className="font-mono text-xs text-[#5F5D57]">
-                Pricing checked Dec 2026 · Deterministic TypeScript engine
+                Verified Dec 2026 ·{" "}
+                <a
+                  href={PRICING_SOURCES_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-[#D4D0C7] underline-offset-2 hover:text-[#0F6B4E]"
+                >
+                  Pricing sources
+                </a>{" "}
+                ·{" "}
+                <a
+                  href={MODEL_TIERS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-[#D4D0C7] underline-offset-2 hover:text-[#0F6B4E]"
+                >
+                  Quality tiers
+                </a>
               </span>
             </div>
             <ResultsView
@@ -380,7 +403,22 @@ export function AuditApp() {
             {FAQS.map((item) => (
               <div key={item.q} className="rounded-lg border border-[#E4E1DA] bg-white p-5">
                 <dt className="text-sm font-semibold text-[#18181B]">{item.q}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[#5F5D57]">{item.a}</dd>
+                <dd className="mt-2 text-sm leading-relaxed text-[#5F5D57]">
+                  {item.a}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={item.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-medium text-[#0F6B4E] underline-offset-2 hover:underline"
+                      >
+                        {item.link.label}
+                      </a>
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

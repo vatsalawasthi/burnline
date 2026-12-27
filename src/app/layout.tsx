@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: "Burnline — Stop overpaying for LLM tokens",
   description:
-    "Describe your LLM workload or enter token counts. Get a deterministic cost breakdown across six providers with model downgrades, caching, routing, and batch savings.",
+    "Describe your LLM workload or enter token counts. Get a deterministic cost breakdown across seven providers with model downgrades, caching, routing, and batch savings.",
   openGraph: {
     title: "Burnline — Stop overpaying for LLM tokens",
     description:
-      "Free LLM cost audit across OpenAI, Anthropic, Google, Mistral, DeepSeek, and Llama. Zero login, deterministic math, shareable report link.",
+      "Free LLM cost audit across OpenAI, Anthropic, Google, Mistral, DeepSeek, Together AI (Llama), and Groq. Zero login, deterministic math, shareable report link.",
     type: "website",
     siteName: "Burnline",
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Burnline — Stop overpaying for LLM tokens",
     description:
-      "Find cheaper models, caching, batch, and routing savings across six LLM providers in 60 seconds.",
+      "Find cheaper models, caching, batch, and routing savings across seven LLM providers in 60 seconds.",
   },
 };
 

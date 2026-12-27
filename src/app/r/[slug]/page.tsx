@@ -92,7 +92,24 @@ export default async function PublicReportPage({
           <p className="text-sm text-[#5F5D57]">
             <span className="font-medium text-[#18181B]">Privacy note:</span> Email and company
             name are stripped from public report links. Only models, volumes, task types, and
-            computed savings appear below.
+            computed savings appear below.{" "}
+            <a
+              href="https://github.com/vatsalawasthi/burnline/blob/main/PRICING_SOURCES.md"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[#0F6B4E] underline-offset-2 hover:underline"
+            >
+              Pricing sources (verified Dec 2026)
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://github.com/vatsalawasthi/burnline/blob/main/MODEL_TIERS.md"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[#0F6B4E] underline-offset-2 hover:underline"
+            >
+              Quality tiers &amp; trade-offs
+            </a>
           </p>
         </div>
 
