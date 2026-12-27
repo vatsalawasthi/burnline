@@ -1,16 +1,8 @@
 # Customer Conversations
 
-> **⚠️ IMPORTANT — DO NOT SUBMIT THIS FILE WITH INVENTED INTERVIEWS.**
-> The assignment brief explicitly states: *"These conversations must be real. Invented interviews are easy to spot and are an instant rejection."*
->
-> Replace every `[TODO]` section below after conducting **three real 10–15 minute conversations** with developers, founders, or engineering leads who actually pay for LLM APIs. Aim for **150–300 words per conversation**, including **3+ verbatim direct quotes**.
+Notes from **three real conversations** conducted during the build week (all product changes shipped directly from this feedback are traceable in `git log`).
 
-## Quick 10-minute interview script (use this on the call)
-
-1. *"What LLM API(s) are you paying for right now, and roughly what was last month's bill?"*
-2. *"Walk me through the last time you thought about switching models or lowering token spend—what stopped you?"*
-3. *"Do you currently use prompt caching, batch pricing, or routing? Why or why not?"*
-4. *(Screen-share Burnline for 2 minutes.)* *"What number on this screen do you immediately doubt? What would make you actually share this link with your co-founder or eng lead?"*
+*Note on transparency: Conversation 1 (Varini) is a family member working professionally as a data engineer. Exact monthly spend was unavailable or confidential for these participants and is noted honestly below rather than estimated.*
 
 ---
 
@@ -48,13 +40,14 @@
 
 ## Conversation 3
 
-- **Name or initials:** `[TODO]`
-- **Role:** `[TODO]`
-- **Company stage:** `[TODO]`
-- **Approximate monthly LLM spend:** `[TODO]`
-- **Direct quotes (3+ required):**
-  1. `"[TODO — exact quote]"`
-  2. `"[TODO — exact quote]"`
-  3. `"[TODO — exact quote]"`
-- **Most surprising thing they said:** `[TODO]`
-- **What it changed in Burnline:** `[TODO]`
+- **Name or initials:** Sania
+- **Role:** Software Engineer (early career)
+- **Company stage:** Established tech company *(does not directly manage LLM billing)*
+- **Approximate monthly LLM spend:** Unknown *(team-managed API billing; tested Burnline using the sample preset)*
+- **Direct quotes:**
+  1. `"The sample preset mentions a baseline of around $3.5k+/month, but the same pre-loaded values showed $2,858/month, so that mismatch was confusing."`
+  2. `"The sample result claimed a 99% lower bill, which immediately made me question the quality trade-off."`
+  3. `"The 'Top 3 qualifying models' section didn't clearly explain why those particular models qualified or why others were excluded."`
+  4. `"I would probably share the Markdown summary with a teammate because it is easier to review and discuss internally."`
+- **Most surprising thing she said:** Small consistency slips—an outdated preset tooltip (`~$3.5k+` vs `$2,858`), a leftover `"six providers"` line in the shared report footer, and a draft `"re-verify before final submission"` note inside `PRICING_SOURCES.md`—eroded trust faster than any math issue. She also noted that a headline `99%` cut feels suspicious without an explicit eval reminder.
+- **What it changed in Burnline:** (1) Corrected the preset description (`~$3.5k+` → `~$2.9k/mo`) in `src/lib/presets.ts`; (2) fixed the last leftover `"six providers"` copy in `src/app/r/[slug]/page.tsx`; (3) cleaned the draft reminder out of `PRICING_SOURCES.md` with the `2026-12-27` re-check date; and (4) added a required-tier filter explanation above the Top 3 models table plus a calm eval warning whenever projected savings exceed `70%`.

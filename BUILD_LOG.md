@@ -46,8 +46,8 @@
 **Tomorrow:** Audit all required docs/word counts, finalize `RETRO.md` and `CUSTOMER_CONVERSATIONS.md`, verify green CI, and submit before 11:59 PM IST.
 
 ## Day 7 — 2026-12-27
-**Hours worked:** 1
-**Shipped today:** Ran automated word-count and formatting audit across every required root Markdown file (`GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `LANDING_COPY.md`, `RETRO.md`). Expanded `RETRO.md` Q5 to clear the 150-word floor, finalized honest self-ratings (`8/8/8/8/7`), and reached **6 distinct calendar commit days** (`Dec 21–25, 27`). Ran final `typecheck`, `lint`, and `16/16` unit tests.
-**Learned:** Automated word-count checks catch easy misses (like Q5 sitting at 139 words before polish) that human skimming overlooks.
-**Stuck on:** Collecting final real interview replies and adding the demo video link to `README.md` before final submission.
+**Hours worked:** 2.5
+**Shipped today:** Audited word counts and formats across all required root Markdown files (`GTM`, `UNIT_ECONOMICS`, `METRICS`, `LANDING_COPY`, `RETRO`). Finalized `RETRO.md` ratings (`8/8/8/8/7`) and expanded Q5 to clear the 150-word floor. Recorded the Loom demo video and linked it in `README.md`. Logged **all 3 real customer conversations** (Varini, Swapnil at Simpplr, Sania) in `CUSTOMER_CONVERSATIONS.md` and shipped **12 concrete product fixes** directly from their feedback: `Claude Opus 5.6` & `Sonnet 5.6`, `"seven providers"` meta/OG/footer fixes, clickable `PRICING_SOURCES.md` & `MODEL_TIERS.md` links, explicit Gemini intake disclosure, `Quality bar` inline hint, `"Pre-loaded with sample values"` label, `95% hit / 5% miss` cache assumption note, enriched Markdown export, `~$2.9k/mo` preset correction, required-tier table subtitle, and >70% savings eval warning.
+**Learned:** Real reviewer eyes caught subtle trust bugs (`six` vs `seven`, `~$3.5k+` vs `$2,858`, stale PRICING_SOURCES reminder, and newly released Claude 5.6 models) that automated tests never catch.
+**Stuck on:** Nothing — all MVP features, docs, CI, demo video, and 3 real conversations are complete.
 **Tomorrow:** Submission complete — ready for Round 1 review.

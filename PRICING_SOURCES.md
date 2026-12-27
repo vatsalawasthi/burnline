@@ -1,7 +1,6 @@
 # Pricing Sources
 
-Every price in `src/lib/models.ts` traces directly to an official pricing page below. Checked on **2026-12-21**.
-*(Re-verify prices right before final submission in case a provider announces a rate change.)*
+Every price in `src/lib/models.ts` traces directly to an official pricing page below. Checked on **2026-12-21** (Anthropic 5.6 release re-checked **2026-12-27**).
 
 ## OpenAI
 - `gpt-6.3-astra`: input $8.00 / output $40.00 per 1M tokens (short context ≤272K) — https://openai.com/api/pricing — checked 2026-12-21
